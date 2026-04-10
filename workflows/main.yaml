@@ -1,0 +1,33 @@
+name: daily-motivation-workflow
+description: "Daily motivational quote delivery workflow"
+version: "1.0.0"
+
+trigger:
+  type: cron
+  schedule: "0 4 * * *"  # 10 AM IST (4:00 UTC)
+
+env:
+  PROJECT_ROOT: "."
+  RUN_ID: "${RUN_ID}"
+  TODAY: "${TODAY}"
+  CATEGORY: "${CATEGORY}"
+
+steps:
+  - id: provision-schema
+    name: "Provision Database Schema"
+    type: exec
+    command: python3 scripts/data_writer.py provision
+    on_error: continue
+    description: "Create schema and tables (first run only, idempotent)"
+
+  - id: fetch-quote
+    name: "Fetch Motivational Quote"
+    skill: quote-fetcher
+    depends_on: [provision-schema]
+    description: "Search web for fresh quote using WebSearch tool"
+
+  - id: send-telegram
+    name: "Send to Telegram"
+    skill: telegram-sender
+    depends_on: [fetch-quote]
+    description: "Deliver quote via Telegram using message() tool"

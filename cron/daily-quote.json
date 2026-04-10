@@ -1,0 +1,8 @@
+{
+  "name": "daily-quote",
+  "description": "Daily motivational quote delivery at 10 AM IST",
+  "schedule": "0 4 * * *",
+  "timezone": "Asia/Kolkata",
+  "workflow": "workflows/main.yaml",
+  "enabled": true
+}

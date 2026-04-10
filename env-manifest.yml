@@ -1,0 +1,58 @@
+version: "1.0"
+agent_id: "daily-motivation-bot"
+agent_name: "Daily Motivation Bot"
+
+categories:
+  - category: "channel"
+    label: "Channels"
+    groups:
+      - name: "Telegram"
+        icon: "📱"
+        description: "Daily quote delivery to your personal Telegram"
+        vars:
+          - key: TELEGRAM_BOT_TOKEN
+            label: "Bot Token"
+            required: true
+            secret: true
+            help: "Get from @BotFather on Telegram — /newbot to create one"
+          - key: TELEGRAM_CHAT_ID
+            label: "Chat ID"
+            required: true
+            secret: false
+            help: "Your personal chat ID — message @userinfobot on Telegram to get it"
+
+  - category: "infrastructure"
+    label: "Infrastructure"
+    groups:
+      - name: "Timezone"
+        icon: "🌍"
+        description: "Schedule timezone configuration"
+        vars:
+          - key: TZ
+            label: "Timezone"
+            required: true
+            secret: false
+            default: "Asia/Kolkata"
+            placeholder: "Asia/Kolkata"
+            help: "IANA timezone name (e.g., America/New_York, Europe/London)"
+      
+      - name: "Database"
+        icon: "🗄️"
+        description: "PostgreSQL for quote history (optional — agent works without it)"
+        vars:
+          - key: PG_CONNECTION_STRING
+            label: "Connection String"
+            required: false
+            secret: true
+            placeholder: "postgresql://user:pass@host:5432/dbname"
+          - key: ORG_ID
+            label: "Organisation ID"
+            required: false
+            secret: false
+            default: "default"
+          - key: AGENT_ID
+            label: "Agent ID"
+            required: false
+            secret: false
+            auto_fill: true
+            default: "daily-motivation-bot"

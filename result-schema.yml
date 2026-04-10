@@ -1,0 +1,47 @@
+version: "1.0"
+agent_id: "daily-motivation-bot"
+agent_name: "Daily Motivation Bot"
+
+tables:
+  result_daily_quotes:
+    description: "Tracks each motivational quote sent, enabling history view and duplicate prevention"
+    write_mode: "upsert"
+    conflict_columns:
+      - "sent_date"
+    columns:
+      id:
+        type: "uuid"
+        primary_key: true
+        description: "Auto-generated unique identifier"
+      sent_date:
+        type: "string"
+        required: true
+        description: "Date the quote was sent (YYYY-MM-DD)"
+        max_length: 10
+      quote_text:
+        type: "text"
+        required: true
+        description: "The full text of the motivational quote"
+      author:
+        type: "string"
+        required: false
+        description: "Quote author or source attribution"
+        max_length: 255
+      category:
+        type: "string"
+        required: false
+        description: "Quote category (motivation, success, wisdom, humor, etc.)"
+        max_length: 50
+      source_url:
+        type: "string"
+        required: false
+        description: "URL where the quote was found"
+        max_length: 512
+      run_id:
+        type: "uuid"
+        required: true
+        description: "Run ID linking this record to the agent execution"
+      computed_at:
+        type: "datetime"
+        required: true
+        description: "Timestamp when this record was created"
